@@ -1,6 +1,6 @@
 # k-db-cassandra
 
-K0647 · 宽列表存储 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0647 · 宽列表存储 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Cassandra 宽列分区一致性读取器，校验复制因子与存活副本满足一致性级别(ONE/QUORUM/ALL)并按聚类键范围分页。
 
@@ -11,7 +11,7 @@ Cassandra 宽列分区一致性读取器，校验复制因子与存活副本满�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_cassandra;`：
 
 ```sh
-k add kense-labs/k-db-cassandra --version "^0.1.0"
+k add kense-labs/k-db-cassandra --version "^0.1.1"
 k lock
 k audit
 ```
