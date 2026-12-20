@@ -16,5 +16,8 @@ fn main() {
 
     let all_ok = db_cassandra::fetch_partition(t, 3, 1, 15, 25, 3, 3);
     assert(all_ok.ok && all_ok.rows == 1 && all_ok.sum_vals == 7);
+    // edge coverage
+    let inv = db_cassandra::fetch_partition(t, 0, 1, 10, 20, 2, 2);
+    assert(!inv.ok && inv.rc == 1 && db_cassandra::cassandra_diagnostic(inv.rc) == "invalid consistency level or bounds");
     print("E2E OK");
 }
