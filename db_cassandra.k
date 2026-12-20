@@ -1,7 +1,7 @@
 namespace db_cassandra;
 
 import std;
-import .internal.core;
+import .internal.db_cassandra_core;
 
 struct WideTable {
     rf:    i64     = 3,
@@ -39,7 +39,7 @@ fn fetch_partition(t: WideTable&, req_id: i64, pk: i64, ck_lo: i64, ck_hi: i64, 
     if req_id <= 0 || pk <= 0 || ck_lo > ck_hi || cl < 1 || cl > 3 || t.rf <= 0 {
         return PartitionPage { ok: false, rc: 1, req_id: req_id, rows: 0, sum_vals: 0 };
     }
-    let need = core::required_replicas(t.rf, cl);
+    let need = db_cassandra_core::required_replicas(t.rf, cl);
     if alive_replicas < need {
         return PartitionPage { ok: false, rc: 2, req_id: req_id, rows: 0, sum_vals: 0 };
     }

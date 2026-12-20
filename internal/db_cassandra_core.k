@@ -1,4 +1,4 @@
-namespace core;
+namespace db_cassandra_core;
 
 import std;
 
