@@ -1,0 +1,8 @@
+{
+  "scope": "Cassandra 宽列分区一致性读取器，校验复制因子与存活副本满足一致性级别(ONE/QUORUM/ALL)并按聚类键范围分页。",
+  "domain": "一致性级别 1..3、存活副本 1..3、聚类范围组合共 45 组分区读取。",
+  "mutant": [
+    "    if alive_replicas < need {",
+    "    if alive_replicas <= need {"
+  ]
+}
