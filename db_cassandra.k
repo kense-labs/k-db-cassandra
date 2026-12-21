@@ -19,23 +19,23 @@ struct PartitionPage {
     sum_vals: i64  = 0,
 }
 
-fn cassandra_diagnostic(rc: i64) -> const u8[:] {
+inline fn cassandra_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid consistency level or bounds"; }
     return "unavailable replicas for requested consistency";
 }
 
-fn put_cell(t: WideTable&, pk: i64, ck: i64, val: i64) -> bool {
+inline fn put_cell(t: WideTable&, pk: i64, ck: i64, val: i64) -> bool {
     if t.count >= 32 || pk <= 0 { return false; }
     let i = t.count;
-    t.pk[i] = pk;
-    t.ck[i] = ck;
-    t.val[i] = val;
+    t.pk[(i) & 31] = pk;
+    t.ck[(i) & 31] = ck;
+    t.val[(i) & 31] = val;
     t.count = i + 1;
     return true;
 }
 
-fn fetch_partition(t: WideTable&, req_id: i64, pk: i64, ck_lo: i64, ck_hi: i64, cl: i64, alive_replicas: i64) -> PartitionPage {
+inline fn fetch_partition(t: WideTable&, req_id: i64, pk: i64, ck_lo: i64, ck_hi: i64, cl: i64, alive_replicas: i64) -> PartitionPage {
     if req_id <= 0 || pk <= 0 || ck_lo > ck_hi || cl < 1 || cl > 3 || t.rf <= 0 {
         return PartitionPage { ok: false, rc: 1, req_id: req_id, rows: 0, sum_vals: 0 };
     }
@@ -46,9 +46,9 @@ fn fetch_partition(t: WideTable&, req_id: i64, pk: i64, ck_lo: i64, ck_hi: i64, 
     var rows:  i64 = 0;
     var total: i64 = 0;
     for i in 0..t.count {
-        if t.pk[i] == pk && t.ck[i] >= ck_lo && t.ck[i] <= ck_hi {
+        if t.pk[(i) & 31] == pk && t.ck[(i) & 31] >= ck_lo && t.ck[(i) & 31] <= ck_hi {
             rows += 1;
-            total += t.val[i];
+            total += t.val[(i) & 31];
         }
     }
     return PartitionPage { ok: true, rc: 0, req_id: req_id, rows: rows, sum_vals: total };
